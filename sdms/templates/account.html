@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}Account{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Account: {{ g.user.username }}</h1>
+  <dl class="grid">
+    <dt>Role</dt><dd>{{ g.user.role }}</dd>
+    <dt>Created</dt><dd>{{ g.user.created_at[:19].replace('T',' ') }} UTC</dd>
+    <dt>Password changed</dt><dd>{{ g.user.password_changed_at[:19].replace('T',' ') }} UTC</dd>
+    <dt>Active sessions</dt><dd>{{ sessions }}</dd>
+    <dt>Encryption key (RSA-3072)</dt><dd><code class="small">{{ enc_fp }}</code></dd>
+    <dt>Signing key (Ed25519)</dt><dd><code class="small">{{ sign_fp }}</code> since {{ sign_created[:10] }}</dd>
+  </dl>
+</section>
+<section class="card">
+  <h2>Change password</h2>
+  <form method="post" action="{{ url_for('auth.change_password') }}" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Current password <input type="password" name="current" autocomplete="current-password" required></label>
+    <label>New password <input type="password" name="password" autocomplete="new-password" required minlength="12"></label>
+    <label>Confirm new password <input type="password" name="confirm" autocomplete="new-password" required></label>
+    <button class="primary">Change password</button>
+  </form>
+  <p class="muted">Only your master key is re-wrapped; your documents remain accessible. Other sessions are signed out.</p>
+</section>
+<section class="card">
+  <h2>Rotate my keys</h2>
+  <p>Use this if you suspect your private keys were exposed. New key pairs are generated, every document key you
+     hold is re-wrapped, and your old signing key is retired (kept only to verify old signatures).</p>
+  <form method="post" action="{{ url_for('auth.rotate_keys') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button>Rotate keys</button>
+  </form>
+</section>
+{% endblock %}

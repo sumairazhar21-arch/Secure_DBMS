@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SDMS{% endblock %} · Secure Document Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('docs.dashboard') }}">&#128274; SDMS</a>
+  <nav>
+    {% if g.user %}
+      {% if g.user.role == 'admin' %}
+        <a href="{{ url_for('admin.dashboard') }}">Overview</a>
+        <a href="{{ url_for('admin.users') }}">Users</a>
+        <a href="{{ url_for('admin.audit_log') }}">Audit log</a>
+        <a href="{{ url_for('admin.integrity') }}">Integrity scan</a>
+      {% else %}
+        <a href="{{ url_for('docs.dashboard') }}">My documents</a>
+      {% endif %}
+      <a href="{{ url_for('auth.account') }}">Account</a>
+      <span class="who">{{ g.user.username }} <span class="badge badge-{{ g.user.role }}">{{ g.user.role }}</span></span>
+      <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link">Log out</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Log in</a>
+      <a href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for cat, msg in pop_flashes() %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>CS3002 Information Security · Secure Document Management System prototype</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Audit chain verification{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Audit chain verification</h1>
+  <div class="flash flash-{{ 'success' if report.ok else 'error' }}">
+    {% if report.ok %}&#10004; Chain intact: {{ report.checked }} entries verified (HMAC-SHA256 chain, no gaps, head matches external anchor).
+    {% else %}&#10008; TAMPERING DETECTED: {{ report.problems|length }} problem(s) across {{ report.checked }} entries.{% endif %}
+  </div>
+  {% if report.anchor %}<p class="muted">External anchor: entry #{{ report.anchor.seq }}, hash <code class="small">{{ report.anchor.entry_hash[:16] }}...</code></p>{% endif %}
+  {% if report.problems %}
+  <table>
+    <tr><th>Entry #</th><th>Problem</th></tr>
+    {% for p in report.problems %}<tr><td>{{ p.seq }}</td><td class="bad">{{ p.problem }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+  <a class="button" href="{{ url_for('admin.audit_log') }}">Back to audit log</a>
+</section>
+{% endblock %}

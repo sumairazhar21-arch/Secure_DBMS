@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Integrity scan{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Document integrity scan</h1>
+  <p class="muted">Checks every stored ciphertext against its signed record without decrypting anything:
+     SHA-256 of the encrypted file and metadata, and the uploader's Ed25519 signature.</p>
+  <table>
+    <tr><th>Document</th><th>Owner</th><th>Version</th><th>Ciphertext size</th><th>Result</th><th>Failed checks</th></tr>
+    {% for r in results %}
+    <tr>
+      <td><a href="{{ url_for('admin.audit_log', target=r.doc.id) }}"><code class="small">{{ r.doc.id }}</code></a></td>
+      <td>{{ r.doc.owner_name }}</td><td>v{{ r.doc.version }}</td><td>{{ human_size(r.doc.ciphertext_size) }}</td>
+      <td class="{{ 'good' if r.ok else 'bad' }}">{{ 'OK' if r.ok else 'TAMPERED' }}</td>
+      <td>{% for label, passed, detail in r.checks if not passed %}<div class="bad small">{{ label }}</div>{% endfor %}</td>
+    </tr>
+    {% else %}<tr><td colspan="6" class="muted">No documents stored.</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

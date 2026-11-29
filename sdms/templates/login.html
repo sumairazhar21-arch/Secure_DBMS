@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Log in</h1>
+  {% if error %}<div class="flash flash-error">{{ error }}</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <input name="username" value="{{ username }}" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Log in</button>
+  </form>
+  <p class="muted">Forgot your password? <a href="{{ url_for('auth.recover') }}">Use your recovery code</a>.</p>
+</section>
+{% endblock %}

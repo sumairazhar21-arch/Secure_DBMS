@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% block title %}My documents{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Upload a document</h2>
+  <form method="post" action="{{ url_for('docs.upload') }}" enctype="multipart/form-data" class="row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="title" placeholder="Title (optional, stored encrypted)">
+    <input type="file" name="file" required>
+    <button class="primary">Encrypt &amp; upload</button>
+  </form>
+  <p class="muted">Max 16 MB. Content, filename and title are encrypted with AES-256-GCM before they are stored.</p>
+</section>
+
+<section class="card">
+  <h2>Documents I own</h2>
+  {% if owned %}
+  <table>
+    <tr><th>Title</th><th>File</th><th>Size</th><th>Version</th><th>Shared with</th><th>Updated (UTC)</th></tr>
+    {% for item in owned %}
+    <tr>
+      <td>{% if item.meta %}<a href="{{ url_for('docs.detail', doc_id=item.doc.id) }}">{{ item.meta.title }}</a>
+          {% else %}<a href="{{ url_for('docs.detail', doc_id=item.doc.id) }}" class="bad">&#9888; integrity error</a>{% endif %}</td>
+      <td>{{ item.meta.filename if item.meta else '-' }}</td>
+      <td>{{ human_size(item.meta.size) if item.meta else '-' }}</td>
+      <td>v{{ item.doc.version }}</td>
+      <td>{{ item.shares }}</td>
+      <td>{{ item.doc.updated_at[:19].replace('T', ' ') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No documents yet.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Shared with me</h2>
+  {% if shared %}
+  <table>
+    <tr><th>Title</th><th>Owner</th><th>My role</th><th>Expires</th><th>Version</th></tr>
+    {% for item in shared %}
+    <tr class="{{ 'expired' if item.expired }}">
+      <td>{% if item.expired %}<span class="muted">(access expired)</span>
+          {% elif item.meta %}<a href="{{ url_for('docs.detail', doc_id=item.doc.id) }}">{{ item.meta.title }}</a>
+          {% else %}<span class="bad">&#9888; cannot decrypt</span>{% endif %}</td>
+      <td>{{ item.doc.owner_name }}</td>
+      <td><span class="badge">{{ item.doc.perm_role }}</span></td>
+      <td>{{ item.doc.expires_at[:16].replace('T', ' ') if item.doc.expires_at else 'never' }}</td>
+      <td>v{{ item.doc.version }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">Nothing has been shared with you.</p>{% endif %}
+</section>
+{% endblock %}

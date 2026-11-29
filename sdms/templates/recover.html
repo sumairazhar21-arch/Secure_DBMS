@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Account recovery{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Account recovery</h1>
+  {% if error %}<div class="flash flash-error">{{ error }}</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <input name="username" required></label>
+    <label>Recovery code <input name="recovery_code" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" required></label>
+    <label>New password <input name="password" type="password" autocomplete="new-password" required minlength="12"></label>
+    <label>Confirm new password <input name="confirm" type="password" autocomplete="new-password" required></label>
+    <button class="primary">Reset password</button>
+  </form>
+</section>
+{% endblock %}

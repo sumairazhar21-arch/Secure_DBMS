@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}Audit log{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Audit log</h1>
+  <form method="get" class="row">
+    <input name="actor" value="{{ f.actor }}" placeholder="actor username">
+    <select name="action"><option value="">any action</option>
+      {% for a in actions %}<option value="{{ a }}" {{ 'selected' if a == f.action }}>{{ a }}</option>{% endfor %}
+    </select>
+    <select name="outcome"><option value="">any outcome</option>
+      {% for o in ('success', 'failure', 'denied') %}<option {{ 'selected' if o == f.outcome }}>{{ o }}</option>{% endfor %}
+    </select>
+    <input name="target" value="{{ f.target }}" placeholder="target id">
+    <button>Filter</button>
+    <a class="button" href="{{ url_for('admin.audit_verify') }}">Verify chain</a>
+  </form>
+  <p class="muted">Showing the newest 300 matching entries. The log is append-only and HMAC-chained; viewing it is itself logged.</p>
+  <table class="dense">
+    <tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>IP</th><th>Action</th><th>Target</th><th>Outcome</th><th>Details</th><th>Hash</th></tr>
+    {% for r in rows %}
+    <tr class="o-{{ r.outcome }}">
+      <td>{{ r.seq }}</td><td>{{ r.ts[:19].replace('T',' ') }}</td><td>{{ r.actor_name or '-' }}</td><td>{{ r.ip }}</td>
+      <td>{{ r.action }}</td>
+      <td>{% if r.target_id %}<a href="{{ url_for('admin.audit_log', target=r.target_id) }}"><code class="small">{{ r.target_type }}:{{ r.target_id[:8] }}</code></a>{% else %}{{ r.target_type or '' }}{% endif %}</td>
+      <td>{{ r.outcome }}</td><td><code class="small">{{ r.details or '' }}</code></td><td><code class="small">{{ r.entry_hash[:10] }}</code></td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

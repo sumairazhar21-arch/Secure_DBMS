@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Recovery code{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>{% if recovered %}Password reset{% else %}Account created{% endif %}</h1>
+  <p>Save this <strong>recovery code</strong> for <strong>{{ username }}</strong> somewhere safe and offline.
+     It is the only way to regain access to your documents if you forget your password.
+     It is shown <strong>once</strong> and is not stored anywhere in readable form.</p>
+  <p class="recovery">{{ code }}</p>
+  {% if recovered %}<p class="muted">Your previous recovery code no longer works. All your sessions were signed out.</p>{% endif %}
+  <a class="button primary" href="{{ url_for('auth.login') }}">Continue to log in</a>
+</section>
+{% endblock %}

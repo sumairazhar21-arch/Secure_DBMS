@@ -1,0 +1,30 @@
+﻿--- BEFORE: python manage.py verify-audit
+Checked 35 entries: INTACT
+
+
+
+==============================================================================
+STEP 1 - attacker uses normal SQL access
+==============================================================================
+  UPDATE audit_log SET outcome = 'success' WHERE seq = 1
+    -> REFUSED by database: audit_log is append-only
+  DELETE FROM audit_log WHERE seq = 1
+    -> REFUSED by database: audit_log is append-only
+
+==============================================================================
+STEP 2 - attacker with raw DB file access drops the triggers and edits the log
+==============================================================================
+  rewrote entry #31 to look like a legitimate successful view
+
+==============================================================================
+STEP 3 - integrity verification of the audit chain
+==============================================================================
+  entries checked: 35
+  result: TAMPERING DETECTED
+   - entry 31: entry content modified: HMAC does not verify
+
+Note: restarting the app recreates the triggers (CREATE TRIGGER IF NOT EXISTS).
+
+--- AFTER: python manage.py verify-audit
+Checked 35 entries: TAMPERING DETECTED
+  entry 31: entry content modified: HMAC does not verify

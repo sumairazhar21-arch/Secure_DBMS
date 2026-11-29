@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create an account</h1>
+  {% for e in errors %}<div class="flash flash-error">{{ e }}</div>{% endfor %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <input name="username" value="{{ username }}" autocomplete="username" required></label>
+    <label>Password <span class="muted">(min. 12 characters)</span>
+      <input name="password" type="password" autocomplete="new-password" required minlength="12"></label>
+    <label>Confirm password <input name="confirm" type="password" autocomplete="new-password" required></label>
+    <button class="primary">Register</button>
+  </form>
+  <p class="muted">Your password protects your private keys. Nobody, including administrators, can reset it
+  without your recovery code, which you will see once after registering.</p>
+</section>
+{% endblock %}

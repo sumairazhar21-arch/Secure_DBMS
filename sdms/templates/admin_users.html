@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block title %}Users{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>User accounts</h1>
+  <table>
+    <tr><th>Username</th><th>Role</th><th>Status</th><th>Docs owned</th><th>Sessions</th><th>Created</th><th>Actions</th></tr>
+    {% for u in users %}
+    {% set locked = u.locked_until and u.locked_until > now %}
+    <tr>
+      <td>{{ u.username }}</td>
+      <td><span class="badge badge-{{ u.role }}">{{ u.role }}</span></td>
+      <td>{% if not u.is_active %}<span class="bad">disabled</span>{% elif locked %}<span class="bad">locked until {{ u.locked_until[11:16] }}</span>{% else %}<span class="good">active</span>{% endif %}</td>
+      <td>{{ u.docs }}</td>
+      <td>{{ sessions[u.id] }}</td>
+      <td>{{ u.created_at[:10] }}</td>
+      <td class="row">
+        {% if u.id != g.user.id %}
+        <form method="post" action="{{ url_for('admin.toggle_user', user_id=u.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="small {{ 'danger' if u.is_active }}">{{ 'Disable' if u.is_active else 'Enable' }}</button>
+        </form>
+        {% endif %}
+        {% if locked %}
+        <form method="post" action="{{ url_for('admin.unlock_user', user_id=u.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="small">Unlock</button>
+        </form>
+        {% endif %}
+        <a class="small" href="{{ url_for('admin.audit_log', actor=u.username) }}">activity</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

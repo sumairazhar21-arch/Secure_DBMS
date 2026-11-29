@@ -1,0 +1,35 @@
+﻿
+==============================================================================
+Tampering with e6fcc4b45fa222e8a80766d7dde3ff7f.enc (document edc62639-6f40-48c9-b54a-432087541b29) - mode flip
+==============================================================================
+before: sha256=524413058103228028fd114526bf42a21427edb7fe7a231a58f2491b1513b0bc
+flipped 1 bit at offset 38
+after:  sha256=74c2859d6a82a94fd838afba327ea9f5b283b54b7eb0aa4c1fe5afe85ef37332
+
+Now download or verify the document: the application refuses to serve it and logs integrity_failure.
+
+--- live HTTP download by owner (alice) after tampering:
+HTTP 409
+The stored copy of document edc62639-6f40-48c9-b54a-432087541b29 does not match its signed record, so it will not be served.
+     The file or its database record was modified outside the application.
+  Ciphertext SHA-256 matches signed record - FAILED
+  The event has been recorded in the audit log. Contact the document owner or an administrator.
+  Show detailed verification
+
+
+
+CS3002 Informatio
+verify page:
+   ['Encrypted', 'file', 'present', 'in', 'storage', 'PASS', 'e6fcc4b45fa222e8a80766d7dde3ff7f.enc']
+   ['Ciphertext', 'SHA-256', 'matches', 'signed', 'record', 'FAIL', 'stored', '5244130581032280...,', 'actual', '74c2859d6a82a94f...']
+   ['Encrypted', 'metadata', 'SHA-256', 'matches', 'signed', 'record', 'PASS', 'e6bb81e12df21b46...']
+   ['Ed25519', 'signature', 'over', 'version', 'record', 'is', 'valid', 'PASS', 'key', 'eec5:fe40:9106:48ff:3d47:0889:6956:6729']
+   ['Signer', 'is', 'the', 'owner', 'or', 'a', 'collaborator', 'PASS']
+   ['Your', 'wrapped', 'document', 'key', 'unwraps', '(RSA-OAEP)', 'PASS']
+   ['Metadata', 'decrypts', 'and', 'GCM', 'tag', 'verifies', 'PASS']
+   ['Content', 'decrypts', 'and', 'GCM', 'tag', 'verifies', 'FAIL', 'authentication', 'tag', 'mismatch', '(data', 'modified', 'or', 'wrong', 'key/context)']
+
+--- offline integrity scan (python manage.py integrity-scan):
+edc62639-6f40-48c9-b54a-432087541b29  v1  TAMPERED: Ciphertext SHA-256 matches signed record
+ff1ee9e2-02d9-4b61-93a7-b22f2690304b  v2  OK
+57b0be1d-9139-4c9c-af8b-49c1249d5883  v1  OK

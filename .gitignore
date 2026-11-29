@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# runtime data: database, encrypted storage and server secrets are never committed
+instance/
+*.sqlite3
+*.key
+.env
+.env.*
+!.env.example
+
+*.zip
+*.pem
+*.secret
+.DS_Store

@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Admin overview{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Administration overview</h1>
+  <div class="stats">
+    <div><strong>{{ stats.users }}</strong><span>accounts</span></div>
+    <div><strong>{{ stats.documents }}</strong><span>documents</span></div>
+    <div><strong>{{ stats.shares }}</strong><span>active shares</span></div>
+    <div><strong>{{ stats.audit }}</strong><span>audit entries</span></div>
+  </div>
+  <p class="muted">Administrators manage accounts and investigate activity. They hold no document keys and
+     cannot open document contents. Document titles and filenames are encrypted and are not visible here.</p>
+  <div class="row">
+    <a class="button" href="{{ url_for('admin.audit_verify') }}">Verify audit chain</a>
+    <a class="button" href="{{ url_for('admin.integrity') }}">Run integrity scan</a>
+  </div>
+</section>
+<section class="card">
+  <h2>Security alerts (last 24 hours)</h2>
+  {% if alerts %}
+  <table>
+    <tr><th>Severity</th><th>Rule</th><th>Detail</th></tr>
+    {% for sev, rule, detail in alerts %}
+    <tr><td><span class="sev sev-{{ sev }}">{{ sev }}</span></td><td>{{ rule }}</td><td>{{ detail }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="good">No suspicious activity detected.</p>{% endif %}
+</section>
+{% endblock %}

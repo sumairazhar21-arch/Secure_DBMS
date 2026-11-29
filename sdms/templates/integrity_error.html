@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Integrity failure{% endblock %}
+{% block content %}
+<section class="card">
+  <h1 class="bad">&#9888; Integrity check failed</h1>
+  <p>The stored copy of document <code>{{ doc.id }}</code> does not match its signed record, so it will not be served.
+     The file or its database record was modified outside the application.</p>
+  <p><code>{{ error }}</code></p>
+  <p>The event has been recorded in the audit log. Contact the document owner or an administrator.</p>
+  <a class="button" href="{{ url_for('docs.verify', doc_id=doc.id) }}">Show detailed verification</a>
+</section>
+{% endblock %}

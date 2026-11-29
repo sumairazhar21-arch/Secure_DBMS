@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Integrity verification{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Integrity verification</h1>
+  <p>Document <code>{{ doc.id }}</code>, version v{{ doc.version }}</p>
+  <div class="flash flash-{{ 'success' if ok else 'error' }}">
+    {% if ok %}&#10004; All checks passed: the document is exactly as its signer stored it.
+    {% else %}&#10008; Verification FAILED: the stored document or its record was modified outside the application.{% endif %}
+  </div>
+  <table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    {% for label, passed, detail in checks %}
+    <tr><td>{{ label }}</td><td class="{{ 'good' if passed else 'bad' }}">{{ 'PASS' if passed else 'FAIL' }}</td><td>{% if detail %}<code class="small">{{ detail }}</code>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  <a class="button" href="{{ url_for('docs.detail', doc_id=doc.id) }}">Back</a>
+</section>
+{% endblock %}
