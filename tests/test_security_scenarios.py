@@ -62,7 +62,7 @@ class TestScenario1UnauthorizedAccess:
         assert admin_keys == 0   # not just policy: the admin holds no key that could decrypt anything
 
 
-# --------------------------------------------------------------------------- #
+# identify manipulation
 class TestScenario2IdentifierManipulation:
     """Threat: IDOR - changing the document ID in the URL. Asset: other users' documents."""
 
