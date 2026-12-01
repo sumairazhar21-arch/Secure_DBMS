@@ -99,7 +99,7 @@ class TestScenario2IdentifierManipulation:
         assert c["alice"].get(f"/documents/{world['doc']}/download").data == world["secret"]
 
 
-# --------------------------------------------------------------------------- #
+# checking storage exxposure
 class TestScenario3StorageExposure:
     """Threat: attacker copies the storage directory and/or the database. Asset: confidentiality."""
 
