@@ -60,7 +60,7 @@ def show(label, status, body, expect):
     note = ("  (plaintext served to authorised user)" if expect == 200 else "  !! CONTENT LEAKED") if content else ""
     print(f"  [{verdict}] {label:62} -> HTTP {status} (expected {expect}){note}")
 
-
+//main program
 def main():
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
