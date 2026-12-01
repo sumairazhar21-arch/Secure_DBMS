@@ -28,7 +28,7 @@ def _blob_path(app, doc_id):
     return os.path.join(app.config["STORAGE_DIR"], _doc_row(app, doc_id)["storage_name"] + ".enc")
 
 
-# --------------------------------------------------------------------------- #
+#  Authorize Access test
 class TestScenario1UnauthorizedAccess:
     """Threat: a logged-in user reads a document they were never given. Asset: document confidentiality."""
 
