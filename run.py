@@ -18,5 +18,5 @@ if __name__ == "__main__":
     if "--tls" in sys.argv:
         i = sys.argv.index("--tls")
         ssl = (sys.argv[i + 1], sys.argv[i + 2])
-    # Bound to localhost only; debug mode stays OFF (the Werkzeug debugger allows code execution).
+    # using local host
     app.run(host="127.0.0.1", port=5000, debug=False, threaded=True, ssl_context=ssl)
