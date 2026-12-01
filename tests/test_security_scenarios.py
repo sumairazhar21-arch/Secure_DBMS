@@ -383,7 +383,7 @@ class TestScenario7AuditTampering:
         assert any("content modified" in p for p in problems) and any("chain link broken" in p for p in problems)
 
 
-# --------------------------------------------------------------------------- #
+# checking authentication controls
 class TestAuthenticationControls:
     def test_account_lockout_after_repeated_failures(self, world):
         c = world["app"].test_client()
