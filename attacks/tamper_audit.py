@@ -56,6 +56,6 @@ def main():
         print(f"   - entry {p['seq']}: {p['problem']}")
     print("\nNote: restarting the app recreates the triggers (CREATE TRIGGER IF NOT EXISTS).")
 
-
+.//running main program
 if __name__ == "__main__":
     main()
