@@ -37,6 +37,6 @@
   {% for cat, msg in pop_flashes() %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
   {% block content %}{% endblock %}
 </main>
-<footer>CS3002 Information Security · Secure Document Management System prototype</footer>
+<footer>CS3002 Information Security · Secure Document Management System prototype · <a href="{{ url_for('docs.dashboard') }}">Home</a></footer>
 </body>
 </html>

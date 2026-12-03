@@ -15,12 +15,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .who { margin-left: 1.2rem; color: #fff; }
 main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
 footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2rem 0; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent); text-decoration: underline; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; }
 .card.narrow { max-width: 460px; margin: 2rem auto; }
 h1 { font-size: 1.4rem; margin: 0 0 .8rem; } h2 { font-size: 1.1rem; margin: 0 0 .8rem; }
 label { display: block; margin-bottom: .8rem; font-weight: 500; }
 .stack label, .narrow label { max-width: 420px; }
-input, select { font: inherit; padding: .45rem .6rem; border: 1px solid #c9cfdb; border-radius: 6px; background: #fff; }
+input, select { font: inherit; padding: .45rem .6rem; border: 1px solid #c9cfdb; border-radius: 6px; background: #fff; transition: border-color .15s ease, box-shadow .15s ease; }
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(36, 86, 201, .15); outline: none; }
+input::placeholder { color: #98a1b5; }
 label input { display: block; width: 100%; margin-top: .25rem; }
 button, .button { font: inherit; display: inline-block; padding: .45rem .9rem; border-radius: 6px; border: 1px solid #c9cfdb; background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; transition: background .15s ease, border-color .15s ease, transform .1s ease, box-shadow .15s ease; }
 button:hover, .button:hover { border-color: var(--accent); box-shadow: 0 1px 4px rgba(36, 86, 201, .18); }
