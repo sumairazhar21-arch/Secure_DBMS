@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure Document Management System — encrypted upload, verification and audit logging.">
+  <meta name="theme-color" content="#18223a">
   <title>{% block title %}SDMS{% endblock %} · Secure Document Management</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -35,6 +37,6 @@
   {% for cat, msg in pop_flashes() %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
   {% block content %}{% endblock %}
 </main>
-<footer>CS3002 Information Security · Secure Document Management System prototype</footer>
+<footer>CS3002 Information Security · Secure Document Management System prototype · <a href="{{ url_for('docs.dashboard') }}">Home</a></footer>
 </body>
 </html>
